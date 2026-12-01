@@ -15,7 +15,7 @@ A row of `n` switches starts all ON. The rightmost switch can always be toggled.
 ```
 g++ -std=c++11 -Wall -o main.exe main.cpp switches.cpp
 .\main.exe                 # run the 4 test cases
-.\main.exe input.txt       # solve the n written in a text file
+
 ```
 
 ## Test cases (built into main.cpp)
