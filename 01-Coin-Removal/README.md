@@ -42,71 +42,44 @@ This choice is safe because all coins before the leftmost Heads-up coin are Tail
 ## 5. Test Cases
 
 At least **three test cases** must be provided to demonstrate the correctness of the solution.
+| Test Case | Input (n, Coins) | Possible | Removal Sequence |
+|:---:|:---:|:---:|:---:|
+| TC1 | `1, [H]` | Yes | `0` |
+| TC2 | `3, [H H H]` | Yes | `0 2 1` |
+| TC3 | `4, [T T T T]` | No | — |
+| TC4 | `4, [H H H H]` | No | — |
+| TC5 | `5, [H T H T H]` | Yes | `0 1 4 3 2` |
+| TC6 | `6, [T H H T H H]` | No | — |
 
-### Test Case 1: [Test Case Name]
+### Test Case 1:
+<img src="./Test%20Cases/Test-Case-1.png" alt="Test Case 1" width="300">
 
-- **Purpose:** [What does this test case verify?]
-- **Input:**
-  ```text
-  [Input]
-  ```
-- **Expected Output:**
-  ```text
-  [Expected Output]
-  ```
-- **Actual Output:**
-  ```text
-  [Actual Output]
-  ```
-- **Result:** [PASS / FAIL]
-- **Screenshot:** [Add screenshot path or link]
+### Test Case 2:
+<img src="./Test%20Cases/Test-Case-2.png" alt="Test Case 2" width="300">
 
-### Test Case 2: [Test Case Name]
+### Test Case 3:
+<img src="./Test%20Cases/Test-Case-3.png" alt="Test Case 3" width="300">
 
-- **Purpose:** [What does this test case verify?]
-- **Input:**
-  ```text
-  [Input]
-  ```
-- **Expected Output:**
-  ```text
-  [Expected Output]
-  ```
-- **Actual Output:**
-  ```text
-  [Actual Output]
-  ```
-- **Result:** [PASS / FAIL]
-- **Screenshot:** [Add screenshot path or link]
+### Test Case 4:
+<img src="./Test%20Cases/Test-Case-4.png" alt="Test Case 4" width="300">
 
-### Test Case 3: [Test Case Name]
+### Test Case 5:
+<img src="./Test%20Cases/Test-Case-5.png" alt="Test Case 5" width="300">
 
-- **Purpose:** [What does this test case verify?]
-- **Input:**
-  ```text
-  [Input]
-  ```
-- **Expected Output:**
-  ```text
-  [Expected Output]
-  ```
-- **Actual Output:**
-  ```text
-  [Actual Output]
-  ```
-- **Result:** [PASS / FAIL]
-- **Screenshot:** [Add screenshot path or link]
+### Test Case 6:
+<img src="./Test%20Cases/Test-Case-6.png" alt="Test Case 6" width="300">
 
-## 7. Complexity Analysis
+
+## 6. Complexity Analysis
 
 ### Time Complexity
 
 - **Complexity:** (O(n²))
 - **Analysis:** [Explain how the time complexity is derived. Identify the main operations and how their execution depends on the input size.]
-![Time Complexity](Time Complexity Analysis.png)
+![Time Complexity](./Time%20Complexity%20Analysis.png)
 
 ### Space Complexity: 
 
 - **Complexity:** (O(n))
 - **Analysis:** [Explain the additional memory required by the algorithm and how it depends on the input size.]
-![Space Complexity](Space Complexity Analysis.png)
+![Space Complexity](./Space%20Complexity%20Analysis.png)
