@@ -2,7 +2,7 @@
 //
 // Build:  g++ -std=c++11 -Wall -o main.exe main.cpp switches.cpp
 // Run:    .\main.exe                      (runs the 4 test cases)
-//         .\main.exe inputs\test3.txt     (read n from a file)
+
 
 #include <fstream>
 #include <iomanip>
@@ -11,12 +11,12 @@
 #include <vector>
 using namespace std;
 
-// functions written in switches.cpp
+
 int turnOffSwitches(int n, vector<int>& moves);
 bool canToggle(const string& state, int i);
 bool isCorrect(int n, const vector<int>& moves);
 
-// Solves one n and prints the answer. Returns the minimum number of moves.
+// Returns the minimum number of moves.
 int Tester(int n) {
     vector<int> moves;
     int minMoves = turnOffSwitches(n, moves);
@@ -53,7 +53,7 @@ int Tester(int n) {
 }
 
 int main(int argc, char* argv[]) {
-    // ---- read n from a file:  .\main.exe inputs\test3.txt ----
+
     if (argc == 2) {
         int n;
         ifstream file(argv[1]);
@@ -70,7 +70,7 @@ int main(int argc, char* argv[]) {
         return 0;
     }
 
-    // ---- no file given: run the 4 test cases ----
+
     int testN[4]    = {1, 3, 4, 6};     // inputs
     int expected[4] = {1, 5, 10, 42};   // correct minimum moves
     int passed = 0;
