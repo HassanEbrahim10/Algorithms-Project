@@ -101,11 +101,12 @@ At least **three test cases** must be provided to demonstrate the correctness of
 
 ### Time Complexity
 
-- **Complexity:** (O(...))
+- **Complexity:** (O(n²))
 - **Analysis:** [Explain how the time complexity is derived. Identify the main operations and how their execution depends on the input size.]
+![Time Complexity](Time Complexity Analysis.png)
 
-### Space Complexity
+### Space Complexity: 
 
-- **Complexity:** (O(...))
+- **Complexity:** (O(n))
 - **Analysis:** [Explain the additional memory required by the algorithm and how it depends on the input size.]
-
+![Space Complexity](Space Complexity Analysis.png)
