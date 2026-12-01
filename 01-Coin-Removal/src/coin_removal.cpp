@@ -15,84 +15,72 @@ using namespace std;
 
 // ALOGRITHM: removeCoins(Coins[0....n-1], n)
 // Input : Number of coins n and their initial states
-// Output: Whether all coins can be removed and the removal sequence
+// Output: Whether all coins can be removed and the removal flips
 
 struct Result {
-    bool possible;
-    vector<int> sequence;
+    bool possible = false;
+    vector<int> flips;
 };
 
 
-Result removeCoins(int n, char coins[]){
+
+Result removeCoins(int n, char coins[]) {
+
     Result result;
     vector<int> Headers;
-    for(int i = 0; i < n ; i++){
-        if(coins[i]=='H')
+
+    for (int i = 0; i < n; i++) 
+    {
+        if (coins[i] == 'H')
             Headers.push_back(i);
     }
 
-    int check = 0;
+    while (!Headers.empty()) 
+    {
+        // Select the leftmost H
+        int leftmost_index = Headers[0];
 
-    for(int i = 0; i < n; i++)
-    {   
-        if (Headers.empty()) break;
+        // Remove selected coin
+        result.flips.push_back(leftmost_index);
+        Headers.erase(Headers.begin());
 
-        else {
-            int leftmost_index = Headers[0];
+        coins[leftmost_index] = '0';
 
-            result.sequence.push_back(leftmost_index);
-            Headers.erase(Headers.begin());
-
-            if(leftmost_index = 0)
+        // Flip Right Neighbor
+        if (leftmost_index + 1 < n) 
+        {
+            if (coins[leftmost_index + 1] == 'T') 
             {
-                coins[leftmost_index] = '0';
-                check++;
-                if(coins[leftmost_index + 1] == 'T')
-                {
-                    coins[leftmost_index + 1] = 'H';
-                    Headers.insert(Headers.begin(), leftmost_index - 1);
-                }
-                else if(coins[leftmost_index + 1] == 'H')
-                {
-                    coins[leftmost_index + 1] = 'T';
-                    Headers.erase(Headers.begin());
-                }
+                coins[leftmost_index + 1] = 'H';
+                Headers.insert(Headers.begin(), leftmost_index + 1);
             }
-
-            else if(leftmost_index > 0)
+            else if (coins[leftmost_index + 1] == 'H') 
             {
-                coins[leftmost_index] = '0';
-                check++;
-                if(coins[leftmost_index + 1] == 'T')
-                {
-                    coins[leftmost_index + 1] = 'H';
-                    Headers.insert(Headers.begin(), leftmost_index - 1);
-                }
-                else if(coins[leftmost_index + 1] == 'H')
-                {
-                    coins[leftmost_index + 1] = 'T';
-                    Headers.erase(Headers.begin());
-                }
-                if(coins[leftmost_index - 1] == 'T')
-                {
-                    coins[leftmost_index - 1] = 'H';
-                    Headers.insert(Headers.begin(), leftmost_index - 1);
-                }
+                coins[leftmost_index + 1] = 'T';
+                Headers.erase(Headers.begin());
+            }
+        }
+
+        // Flip Left Neighbor
+        if (leftmost_index - 1 >= 0) 
+        {
+            if (coins[leftmost_index - 1] == 'T') 
+            {
+                coins[leftmost_index - 1] = 'H';
+                Headers.insert(Headers.begin(), leftmost_index - 1);
             }
         }
     }
-    if(check == n) 
-    {
-        result.possible = true; 
-        return result;
-    }
-    else
-    {
-        result.possible = false;
-        result.sequence.clear();
-        return result;
-    }
+
+    // Check the result
+    result.possible = (result.flips.size() == n);
+
+    if (!result.possible)
+        result.flips.clear();
+
+    return result;
 }
+
 
 int main() {
 
