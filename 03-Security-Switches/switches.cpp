@@ -1,5 +1,4 @@
 // Task 3 - Security Switches  (Decrease and Conquer)
-// This file has the solution only. main.cpp and test.cpp use it.
 //
 // Assumptions:
 //   1. Switches are numbered 1..n from left to right (switch n is the rightmost).
@@ -21,10 +20,10 @@ void turnOff(int i, int n, vector<int>& moves) {
         moves.push_back(n);
         return;
     }
-    turnOff(i + 2, n, moves);       // 1. turn off i+2..n    -> 1 1 0 0 ... 0
-    moves.push_back(i);             // 2. toggle switch i    -> 0 1 0 0 ... 0
-    turnOn(i + 2, n, moves);        // 3. turn on i+2..n     -> 0 1 1 1 ... 1
-    turnOff(i + 1, n, moves);       // 4. turn off i+1..n    -> 0 0 0 0 ... 0
+    turnOff(i + 2, n, moves);       // 1. turn off i+2->n   
+    moves.push_back(i);             // 2. toggle switch i    
+    turnOn(i + 2, n, moves);        // 3. turn on i+2->n    
+    turnOff(i + 1, n, moves);       // 4. turn off i+1->n   
 }
 
 // Switches i..n are all OFF. Turn them all ON (same moves as turnOff, backwards).
@@ -34,20 +33,20 @@ void turnOn(int i, int n, vector<int>& moves) {
         moves.push_back(n);
         return;
     }
-    turnOn(i + 1, n, moves);        // 1. turn on i+1..n     -> 0 1 1 ... 1
-    turnOff(i + 2, n, moves);       // 2. turn off i+2..n    -> 0 1 0 ... 0
-    moves.push_back(i);             // 3. toggle switch i    -> 1 1 0 ... 0
-    turnOn(i + 2, n, moves);        // 4. turn on i+2..n     -> 1 1 1 ... 1
+    turnOn(i + 1, n, moves);        // 1. turn on i+1->n    
+    turnOff(i + 2, n, moves);       // 2. turn off i+2->n   
+    moves.push_back(i);             // 3. toggle switch i   
+    turnOn(i + 2, n, moves);        // 4. turn on i+2->n    
 }
 
-// The task's function: returns minMoves and fills moves (the toggles).
+// The task's function: returns minMoves and fills moves.
 int turnOffSwitches(int n, vector<int>& moves) {
     moves.clear();
     turnOff(1, n, moves);
     return moves.size();
 }
 
-// Can switch i be toggled?  (state[0] is switch 1, state[1] is switch 2, ...)
+
 bool canToggle(const string& state, int i) {
     int n = state.size();
     if (i < 1 || i > n) return false;
