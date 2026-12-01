@@ -33,7 +33,7 @@ Every run also replays the moves from "all ON" and checks that each move follows
 
 1. Switches are numbered 1..n from left to right (switch n is the rightmost).
 2. All switches start ON. A state is written like `110` (1 = ON, 0 = OFF).
-3. `turnOffSwitches(n, moves)` returns the minimum number of moves and fills `moves` with the switches toggled, in order. This is the task's `(minMoves, toggles)`.
+3. `turnOffSwitches(n, moves)` returns the minimum number of moves and fills `moves` with the switches toggled, in order.
 4. n is a whole number from 0 to 25. The number of moves doubles with each extra switch, and n = 25 already needs 22,369,621 moves.
 
 ## Idea (Decrease and Conquer)
@@ -47,5 +47,5 @@ Base cases: if `i > n` do nothing; if `i == n` toggle switch n. The answer is `t
 ## Complexity
 
 - Moves: `M(n) = M(n-1) + 2M(n-2) + 1 = floor(2^(n+1)/3)`.
-- Time: `Theta(2^n)`. No algorithm can be faster, because the answer itself has that many moves.
+- Time: `Theta(2^n)`.
 - Space: `O(n)` for the recursion, plus the list of moves.
