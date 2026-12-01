@@ -9,7 +9,6 @@ A row of `n` switches starts all ON. The rightmost switch can always be toggled.
 | `switches.cpp` | the solution: `turnOff`, `turnOn` (Decrease and Conquer), `turnOffSwitches`, the rule check `canToggle`, and `isCorrect` |
 | `main.cpp` | the program: runs 4 test cases (n = 1, 3, 4, 6), or solves the n stored in a text file, and prints the moves and the state after each move |
 
-There are no `.h` files. `main.cpp` writes the declarations of the functions it uses at the top and is compiled together with `switches.cpp`.
 
 ## Build and run
 
