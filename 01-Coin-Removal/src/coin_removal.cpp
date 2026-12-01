@@ -17,22 +17,29 @@ using namespace std;
 // Input : Number of coins n and their initial states
 // Output: Whether all coins can be removed and the removal flips
 
-struct Result {
+// Vector Operations:
+//  • insert(begin(), value): 
+//      → Time Complexity = O(n) --------> Shifts existing elements one position to the right.
+
+//  • erase(begin()): 
+//      → Time Complexity = O(n) ----------------> Shifts remaining elements one position to the left.
+
+struct Result 
+{
     bool possible = false;
     vector<int> flips;
 };
 
 
-
-Result removeCoins(int n, char coins[]) {
-
+Result removeCoins(int n, char coins[]) 
+{
     Result result;
     vector<int> Headers;
 
+    // T(n) = n → O(n)
     for (int i = 0; i < n; i++) 
     {
-        if (coins[i] == 'H')
-            Headers.push_back(i);
+        if (coins[i] == 'H') Headers.push_back(i);
     }
 
     while (!Headers.empty()) 
@@ -74,15 +81,36 @@ Result removeCoins(int n, char coins[]) {
 
     // Check the result
     result.possible = (result.flips.size() == n);
-
-    if (!result.possible)
-        result.flips.clear();
-
+    if (!result.possible) result.flips.clear();
     return result;
 }
 
 
 int main() {
+
+    int n;
+    cout << "Enter the number of coins: ";
+    cin >> n;
+
+    char* coins = new char[n];
+
+    cout << "Enter the coins (H/T): ";
+    for (int i = 0; i < n; i++) { cin >> coins[i]; }
+
+    Result result = removeCoins(n, coins);
+
+    cout << "\nResult: ";
+    
+    if (result.possible) 
+    {
+        cout << "Possible\n";
+        cout << "Removal sequence: ";
+        for (int index : result.flips) { cout << index << " "; }
+        cout << '\n';
+    }
+
+    else { cout << "Impossible\n"; }
+    delete[] coins;
 
     return 0;
 }
