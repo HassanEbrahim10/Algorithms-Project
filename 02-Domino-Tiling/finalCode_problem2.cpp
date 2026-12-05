@@ -15,34 +15,44 @@ bool tileDominoes(int n , Square missing1 , Square missing2);
 bool solve(vector<vector<int>>& arr, vector<Domino>& dominos);
 
 int main(){
+cout<< endl << endl ;
 //=================================== input section ===========================
-    int n = 1;
     Square missing1 = {0, 0};
-    Square missing2 = {2, 3};
+    Square missing2 = {3, 3};
+    int n = 4;
     if (!tileDominoes(n, missing1, missing2)){
         cout << "No tiling exists!\n";
     }
 
+cout<< endl << endl ;
     return 0;
 }
 
 bool tileDominoes(int n, Square missing1, Square missing2) {
 
-    if ((n <= 0) || (n>8) ||(n<2) || ((n%2) != 0))
-        return false;
+    if ((n <= 0) || (n>8) ||(n<2) || ((n%2) != 0)){
+        cout<<"Invalid n" << endl;
+        return false;}
+        
 
     if (missing1.row < 0 || missing1.row >= n ||
         missing1.col < 0 || missing1.col >= n ||
         missing2.row < 0 || missing2.row >= n ||
-        missing2.col < 0 || missing2.col >= n)
-        return false;
+        missing2.col < 0 || missing2.col >= n){
+            cout<<"False missing Squares Position" << endl;
+            return false;
+        }
+        
 
     if (missing1.row == missing2.row &&
-        missing1.col == missing2.col)
-        return false;
+        missing1.col == missing2.col){
+            cout<<"False missing Squares Position {Both are in the same place}" << endl;
+            return false;
+        }
+        
 
     vector<vector<int>> arr(n, vector<int>(n, 1));
-    
+
 
     // Remove the two missing squares
     arr[missing1.row][missing1.col] = 0;
