@@ -1,4 +1,4 @@
-# Point Coloring - Iterative Improvement
+# Point Coloring - Task 4 - Iterative Improvement
 
 Color `n` distinct points on the plane **black** or **white** so that on every horizontal line and every vertical line that contains points, the number of black points and the number of white points are **equal or differ by exactly one**.
 
