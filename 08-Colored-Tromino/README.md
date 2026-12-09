@@ -11,7 +11,7 @@ that edge-adjacent trominoes have different colors.
 
 ## Problem Description
 
-Given a (2\^n `\times 2`{=tex}\^n) board ((n \> 1)) with one missing
+Given a (2\^n x 2^n) board ((n \> 1)) with one missing
 square:
 
 -   Cover every remaining square.
@@ -23,9 +23,9 @@ square:
 -   Return the positions and colors of the placed trominoes.
 
 The expected number of trominoes for a board of size (N
-`\times `{=tex}N) is:
+x N) is:
 
-\[ `\frac{N^2 - 1}{3}`{=tex} \]
+[ {N^2 - 1}/3]
 
 ## Algorithm: Divide and Conquer
 
@@ -40,7 +40,7 @@ The solution uses a recursive Divide and Conquer strategy:
 4.  **Recurse:** Solve all four quadrants independently, treating the
     central tromino's occupied cell as the missing cell in the
     corresponding smaller quadrant.
-5.  **Base case:** When a quadrant is (2 `\times 2`{=tex}), its one
+5.  **Base case:** When a quadrant is (2 x 2), its one
     missing cell leaves exactly three cells, which form one L-shaped
     tromino.
 
@@ -52,8 +52,8 @@ each tromino:
   Tromino type                                                      Color rule
   ----------------------------------------------------------------- ------------
   Central trominoes                                                 Blue
-  Base-case trominoes in even-indexed (2 `\times 2`{=tex}) blocks   Green
-  Base-case trominoes in odd-indexed (2 `\times 2`{=tex}) blocks    Yellow
+  Base-case trominoes in even-indexed (2 x 2) blocks   Green
+  Base-case trominoes in odd-indexed (2 x 2) blocks    Yellow
 
 For a base-case block, the color is determined by:
 
@@ -64,7 +64,7 @@ For a base-case block, the color is determined by:
 -   If the result is `0`, the tromino is **Green**.
 -   If the result is `1`, the tromino is **Yellow**.
 
-This alternates the colors of neighboring (2 `\times 2`{=tex}) base-case
+This alternates the colors of neighboring (2 x 2) base-case
 blocks. Central trominoes are Blue, while base-case trominoes are Green
 or Yellow.
 
@@ -143,8 +143,7 @@ locate `tiling.py` and `tromino.py`, which are imported by the GUI.
 ### Using the GUI
 
 1.  Choose `n` from the dropdown. The GUI offers values from 2 to 6,
-    corresponding to board sizes from (4 `\times 4`{=tex}) to (64
-    `\times 64`{=tex}).
+    corresponding to board sizes from (4 x 4) to (64 x 64).
 2.  Set the missing cell's row and column. Coordinates are
     **zero-based**.
 3.  Alternatively, click any cell on the board to select it as the
@@ -186,27 +185,27 @@ Colored-Tromino-Tiling/
 
 ## Complexity Analysis
 
-Let (N = 2\^n) be the board's side length.
+Let (N = 2^n) be the board's side length.
 
 The recursive algorithm divides each problem into four subproblems of
 half the side length and performs constant additional work to place the
 central tromino:
 
-\[ T(N) = 4T(N/2) + `\Theta`{=tex}(1) \]
+[ T(N) = 4T(N/2) + ϑ(1) ]
 
 Therefore:
 
--   **Time complexity:** (`\Theta`{=tex}(N\^2) = `\Theta`{=tex}(4\^n))
--   **Auxiliary/output space:** (`\Theta`{=tex}(N\^2)), including the
+-   **Time complexity:** (ϑ(N^2) = ϑ(4^n))
+-   **Auxiliary/output space:** (ϑ(N^2)), including the
     board and the stored trominoes.
 
 ## Example Test Cases
 
     `n`               Board size   Missing cell (row, column)   Expected trominoes
   ----- ------------------------ ---------------------------- --------------------
-      2     (4 `\times 4`{=tex})                     `(0, 0)`                    5
-      3     (8 `\times 8`{=tex})                     `(2, 5)`                   21
-      4   (16 `\times 16`{=tex})                     `(7, 9)`                   85
+      2     (4 x 4)                     `(0, 0)`                    5
+      3     (8 x 8)                     `(2, 5)`                   21
+      4   (16 x 16)                     `(7, 9)`                   85
 
 ## Technologies Used
 
