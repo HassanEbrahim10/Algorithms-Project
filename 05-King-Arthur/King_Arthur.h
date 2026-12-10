@@ -1,14 +1,14 @@
-#pragma once
 #include <vector>
 using namespace std;
 
 template <int N>
-auto& isFriend(bool (&friends)[N][N]) {//2D array of booleans indicating friendship between knights.
+auto& isFriend(bool (&friends)[N][N]) {
     for (int i = 0; i < N; ++i) {
         for (int j = 0; j < N; ++j) {
             int distance = i > j ? i - j : j - i;
-            // In this example, knights with consecutive numbers are enemies.
-            friends[i][j] = distance > 1;
+
+            friends[i][j] = (i != j) &&
+                            (N < 6 || distance > 1);
         }
     }
     return friends;

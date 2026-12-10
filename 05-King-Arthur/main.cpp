@@ -1,7 +1,7 @@
 #include "King_Arthur.h"
 #include <iostream>
 int main() {
-    const int n = 8;
+    const int n = 15;
     bool friends[n][n];
     isFriend(friends);
 
